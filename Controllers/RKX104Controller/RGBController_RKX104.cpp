@@ -34,7 +34,6 @@ void RGBController_RKX104::SetupZones()
     keyboard_zone.leds_min      = 1;
     keyboard_zone.leds_max      = 1;
     keyboard_zone.leds_count    = 1;
-    keyboard_zone.matrix_map    = NULL;
     zones.push_back(keyboard_zone);
 
     led keyboard_led;
