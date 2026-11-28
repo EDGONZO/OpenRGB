@@ -1,4 +1,5 @@
-#include "Detector.h"
+#include "DetectionManager.h"
+#include "ResourceManager.h"
 #include "RKX104Controller.h"
 #include "RGBController.h"
 #include "RGBController_RKX104.h"
