@@ -1,0 +1,31 @@
+name: Build OpenRGB Windows
+on: [workflow_dispatch, push]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '5.15.2'
+          arch: 'win64_msvc2019_64'
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Build OpenRGB
+        run: |
+          qmake OpenRGB.pro
+          nmake release
+          windeployqt release/OpenRGB.exe
+
+      - name: Upload Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenRGB-RKX104-Win64
+          path: release/
