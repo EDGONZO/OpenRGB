@@ -44,7 +44,7 @@ void RKX104Controller::SetColor(unsigned char red, unsigned char green, unsigned
     unsigned char buf[RK_X104_PACKET_SIZE];
 
     /*-----------------------------------------------------*\
-    | Enviar paquete de vista previa en vivo (85 06 00 R G B)|
+    | Enviar paquete de color en vivo (85 06 00 R G B)      |
     \*-----------------------------------------------------*/
     memset(buf, 0x00, RK_X104_PACKET_SIZE);
     buf[0] = 0x00; // Report ID
@@ -54,17 +54,5 @@ void RKX104Controller::SetColor(unsigned char red, unsigned char green, unsigned
     buf[4] = red;
     buf[5] = green;
     buf[6] = blue;
-    hid_write(dev, buf, RK_X104_PACKET_SIZE);
-
-    /*-----------------------------------------------------*\
-    | Enviar actualización de estado de color (85 04 R G B) |
-    \*-----------------------------------------------------*/
-    memset(buf, 0x00, RK_X104_PACKET_SIZE);
-    buf[0] = 0x00; // Report ID
-    buf[1] = 0x85;
-    buf[2] = 0x04;
-    buf[3] = red;
-    buf[4] = green;
-    buf[5] = blue;
     hid_write(dev, buf, RK_X104_PACKET_SIZE);
 }
